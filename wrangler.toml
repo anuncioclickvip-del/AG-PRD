@@ -6,7 +6,7 @@ compatibility_date = "2026-12-01"
 #   npx wrangler secret put GEMINI_API_KEY
 
 [vars]
-GEMINI_MODEL = "gemini-3.8-flash"
+GEMINI_MODEL = "gemini-3.5-flash-lite"
 # Sites que podem chamar o worker, separados por vírgula e sem barra no final.
 # Se usar domínio próprio no futuro, acrescente aqui e publique o worker de novo.
 ALLOWED_ORIGINS = "https://ag-pdr.web.app,https://ag-pdr.firebaseapp.com,http://localhost:5000,http://127.0.0.1:5000"
