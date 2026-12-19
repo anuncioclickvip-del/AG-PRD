@@ -96,6 +96,15 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
 .layout > * { min-width: 0; }
 .option-item, .mock-block, .approved-banner { overflow-wrap: anywhere; }
 
+.login { max-width: 420px; margin: 12vh auto 0; text-align: center; width: calc(100% - 32px); }
+.login .aviso { text-align: left; }
+.spinner {
+  width: 32px; height: 32px; margin: 8px auto; border-radius: 50%;
+  border: 3px solid var(--border); border-top-color: var(--accent);
+  animation: girar 0.8s linear infinite;
+}
+@keyframes girar { to { transform: rotate(360deg); } }
+
 /* Mock visual de telas no Preview */
 .mock-phone {
   border: 2px solid var(--border); border-radius: 18px; padding: 12px;
