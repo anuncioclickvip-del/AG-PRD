@@ -115,3 +115,21 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
   padding: 8px; margin-bottom: 8px; border-radius: 6px;
   border: 1px solid var(--border); background: var(--card); font-size: 0.82rem;
 }
+
+/* Impressão / PDF do PRD final */
+#impressao { display: none; }
+@media print {
+  @page { margin: 18mm; }
+  body.imprimir-prd { background: #fff; color: #111; }
+  body.imprimir-prd > :not(#impressao) { display: none !important; }
+  body.imprimir-prd #impressao { display: block; font-size: 11pt; line-height: 1.5; overflow-wrap: anywhere; }
+  #impressao h1 { font-size: 20pt; margin: 0 0 12pt; padding-bottom: 6pt; border-bottom: 2px solid #b8860b; }
+  #impressao h2 { font-size: 14pt; margin: 16pt 0 6pt; }
+  #impressao h3, #impressao h4, #impressao h5, #impressao h6 { font-size: 12pt; margin: 12pt 0 4pt; }
+  #impressao :is(h1, h2, h3, h4, h5, h6) { break-after: avoid; }
+  #impressao p { margin: 0 0 8pt; }
+  #impressao ul, #impressao ol { margin: 0 0 8pt; padding-left: 18pt; }
+  #impressao li { margin-bottom: 3pt; break-inside: avoid; }
+  #impressao .recuado { margin-left: 16pt; list-style-type: circle; }
+  #impressao hr { border: 0; border-top: 1px solid #ccc; margin: 12pt 0; }
+}

@@ -1,5 +1,6 @@
 import { criarEstadoInicial, salvarEstado, carregarEstado, limparEstado } from "./storage.js";
 import { renderizarPreviewTelas, criarElemento } from "./preview.js";
+import { ativarImpressao, compartilhar } from "./exportar.js";
 
 // Endereço do worker publicado no Cloudflare.
 const WORKER_URL = "https://ag-prd-worker.anuncioclickvip.workers.dev";
@@ -14,7 +15,7 @@ const sugestaoLivre = $("sugestao-livre");
 const prdLiveList = $("prd-live-list");
 const previewBox = $("screen-preview-box");
 const previewInicial = previewBox.innerHTML;
-const avisos = document.querySelectorAll(".aviso");
+const avisos = document.querySelectorAll("main .aviso");
 const botoesDeFluxo = [$("btn-iniciar"), $("btn-proximo"), $("btn-voltar"), $("btn-novo"), $("btn-save-exit")];
 
 let estado = carregarEstado();
@@ -257,6 +258,23 @@ $("btn-baixar").addEventListener("click", () => {
   link.download = "prd.md";
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+ativarImpressao(() => estado);
+
+$("btn-pdf").addEventListener("click", () => {
+  if (!window.print) return mostrarAviso("Este navegador não permite salvar em PDF. Use o botão Baixar.", true);
+  mostrarAviso("Na janela de impressão, escolha \"Salvar como PDF\".");
+  window.print();
+});
+
+$("btn-compartilhar").addEventListener("click", async () => {
+  try {
+    const resultado = await compartilhar(estado);
+    mostrarAviso(resultado === "copiado" ? "Texto do PRD copiado. Agora é só colar onde quiser compartilhar." : "");
+  } catch {
+    mostrarAviso("O navegador não permitiu compartilhar nem copiar. Use o botão Baixar.", true);
+  }
 });
 
 $("btn-novo").addEventListener("click", () => {
