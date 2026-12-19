@@ -8,8 +8,8 @@ compatibility_date = "2026-12-01"
 [vars]
 GEMINI_MODEL = "gemini-3.8-flash"
 # Sites que podem chamar o worker, separados por vírgula e sem barra no final.
-# Antes de publicar, acrescente o endereço do Firebase, ex.: https://SEU-PROJETO.web.app
-ALLOWED_ORIGINS = "http://localhost:5000,http://127.0.0.1:5000"
+# Se usar domínio próprio no futuro, acrescente aqui e publique o worker de novo.
+ALLOWED_ORIGINS = "https://ag-pdr.web.app,https://ag-pdr.firebaseapp.com,http://localhost:5000,http://127.0.0.1:5000"
 
 # Limite aproximado: 15 chamadas por minuto para cada IP
 [[ratelimits]]
