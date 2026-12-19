@@ -1,7 +1,13 @@
-import { BLOCOS_MESTRE, PUBLICOS_SUGERIDOS_POR_TIPO } from "../public/roteiro.js";
+import {
+  BLOCOS_MESTRE,
+  BLOCOS_COM_REFERENCIA,
+  PERFIS_AGENDAMENTO,
+  PUBLICOS_SUGERIDOS_POR_TIPO
+} from "../public/roteiro.js";
 
 const TOTAL_ETAPAS = BLOCOS_MESTRE.length;
 const MIN_OPCOES = 5;
+const MAX_REFERENCIAS = 3;
 const MAX_CORPO = 100_000;
 const MAX_IDEIA = 5_000;
 const TEMPO_LIMITE_MS = 120_000;
@@ -41,6 +47,15 @@ const SCHEMA_PERGUNTA = {
   required: ["titulo", "resumoDoQueJaFoiAprovado", "pergunta", "tipoSelecao", "opcoes"]
 };
 
+const SCHEMA_PERGUNTA_COM_REFERENCIA = {
+  ...SCHEMA_PERGUNTA,
+  properties: {
+    ...SCHEMA_PERGUNTA.properties,
+    exemplosReferencia: { type: "ARRAY", minItems: 2, maxItems: MAX_REFERENCIAS, items: { type: "STRING" } }
+  },
+  required: [...SCHEMA_PERGUNTA.required, "exemplosReferencia"]
+};
+
 const SCHEMA_FINAL = {
   type: "OBJECT",
   properties: { prdFinalMarkdown: { type: "STRING" } },
@@ -68,13 +83,21 @@ Use tipoSelecao "unica" só quando as opções se excluem; nos demais casos, "mu
   if (bloco === "experiencia_telas_e_tema") {
     texto += `\nInclua opções de visual. Nelas, preencha "cor" com a cor principal em hexadecimal (ex.: #1a73e8) e "tema" com "dark" ou "light".`;
   }
+  if (BLOCOS_COM_REFERENCIA.includes(bloco)) {
+    texto += `\nPreencha "exemplosReferencia" com 2 ou 3 padrões consagrados no mercado deste tipo de app, para o usuário comparar se a ideia está completa.
+Cada exemplo é uma frase de até 20 palavras que descreve o que esses apps costumam oferecer e por quê. Fale de padrões que você conhece bem; não cite links, sites, números ou estatísticas e não atribua recursos a uma marca se não tiver certeza.`;
+  }
   return texto;
 }
 
 const INSTRUCAO_FINAL = `${REGRAS_GERAIS}
 Todos os blocos foram aprovados. Escreva o PRD final completo em Markdown, no campo prdFinalMarkdown.
 Use uma seção para cada bloco aprovado, respeite as opções e sugestões do usuário e termine com o escopo do MVP.
-Não invente decisões: o que não foi definido vai em uma seção "Pontos em aberto".`;
+Depois dos blocos, inclua a seção "## Mapa de Funções por Perfil":
+- Em apps de agendamento, inclua SEMPRE os ${PERFIS_AGENDAMENTO.length} perfis, nesta ordem: ${PERFIS_AGENDAMENTO.join(", ")}, mesmo os que o usuário não escolheu como público. Fora de barbearias, troque "Barbeiro" pelo profissional da área. Em outros tipos de app, use os perfis reais daquele app.
+- Cada perfil é um subtítulo "###" com duas listas curtas, de 3 a 5 itens: "**Funções essenciais**" e "**O que costuma faltar**" (lacunas comuns em apps desse tipo).
+- Use listas, nunca tabelas. Logo abaixo do título da seção, avise que "O que costuma faltar" são sugestões para avaliar, não decisões aprovadas.
+Fora desse mapa, não invente decisões: o que não foi definido vai em uma seção final "## Pontos em aberto".`;
 
 function origemPermitida(request, env) {
   const origem = request.headers.get("Origin");
@@ -170,9 +193,19 @@ async function chamarGemini(env, instrucao, dados, schema) {
 
 const ehTexto = (v) => typeof v === "string" && v.trim() !== "";
 
+// Referências são um apoio: se vierem ruins, a pergunta segue sem elas.
+function limparReferencias(lista) {
+  return (Array.isArray(lista) ? lista : [])
+    .filter((r) => ehTexto(r) && r.length <= 300 && !/https?:|www\.|\.(com|br|net|org|io|app)\b/i.test(r))
+    .slice(0, MAX_REFERENCIAS)
+    .map((r) => r.trim());
+}
+
 async function gerarPergunta(env, estado) {
   const indice = estado.blocosAprovados.length;
-  const r = await chamarGemini(env, instrucaoPergunta(indice), estado, SCHEMA_PERGUNTA);
+  const comReferencia = BLOCOS_COM_REFERENCIA.includes(BLOCOS_MESTRE[indice]);
+  const schema = comReferencia ? SCHEMA_PERGUNTA_COM_REFERENCIA : SCHEMA_PERGUNTA;
+  const r = await chamarGemini(env, instrucaoPergunta(indice), estado, schema);
   const opcoes = (Array.isArray(r?.opcoes) ? r.opcoes : []).filter((o) => ehTexto(o?.label));
 
   if (!ehTexto(r?.titulo) || !ehTexto(r?.pergunta) || opcoes.length < MIN_OPCOES) {
@@ -186,6 +219,7 @@ async function gerarPergunta(env, estado) {
       titulo: r.titulo,
       resumoDoQueJaFoiAprovado: ehTexto(r.resumoDoQueJaFoiAprovado) ? r.resumoDoQueJaFoiAprovado : "",
       pergunta: r.pergunta,
+      ...(comReferencia ? { exemplosReferencia: limparReferencias(r.exemplosReferencia) } : {}),
       tipoSelecao: r.tipoSelecao === "unica" ? "unica" : "multipla",
       opcoes: opcoes.map((o, i) => ({
         id: String(i + 1),

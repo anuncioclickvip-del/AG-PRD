@@ -76,6 +76,11 @@ function renderizarEntrada() {
   screenInput.classList.remove("hidden");
 }
 
+function renderizarReferencias(exemplos = []) {
+  $("referencias").classList.toggle("hidden", !exemplos.length);
+  $("referencias-lista").replaceChildren(...exemplos.map((texto) => criarElemento("li", "", texto)));
+}
+
 function renderizarPergunta() {
   const pergunta = estado.ultimaPergunta;
   const rascunho = estado.rascunho || { marcadas: [], sugestao: "" };
@@ -84,11 +89,13 @@ function renderizarPergunta() {
   $("pergunta-titulo").textContent = pergunta.titulo;
   $("pergunta-texto").textContent = pergunta.pergunta;
   sugestaoLivre.value = rascunho.sugestao;
+  renderizarReferencias(pergunta.exemplosReferencia);
   opcoesContainer.replaceChildren(...pergunta.opcoes.map((opt, i) =>
     criarOpcao(opt, i, pergunta.tipoSelecao, rascunho.marcadas.includes(i))));
 }
 
 function renderizarConclusao() {
+  renderizarReferencias();
   $("resumo-anterior").textContent = "Todas as etapas foram aprovadas.";
   $("pergunta-titulo").textContent = "PRD Completo Aprovado";
   $("pergunta-texto").textContent = "Copie ou baixe o documento. Para mudar a última resposta, use Voltar.";
