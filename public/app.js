@@ -1,8 +1,8 @@
 import { criarEstadoInicial, salvarEstado, carregarEstado, limparEstado } from "./storage.js";
 import { renderizarPreviewTelas, criarElemento } from "./preview.js";
 
-// Troque pelo endereço que o Cloudflare mostrar ao publicar o worker.
-const WORKER_URL = "https://SEU-WORKER.workers.dev";
+// Endereço do worker publicado no Cloudflare.
+const WORKER_URL = "https://ag-prd-worker.anuncioclickvip.workers.dev";
 const TEMPO_LIMITE_MS = 150_000;
 
 const $ = (id) => document.getElementById(id);
@@ -110,10 +110,6 @@ function renderizar() {
 }
 
 async function chamarWorker(projeto) {
-  if (WORKER_URL.includes("SEU-WORKER")) {
-    throw new Error("O endereço do worker ainda não foi configurado no app.js.");
-  }
-
   let res;
   let data;
   try {
