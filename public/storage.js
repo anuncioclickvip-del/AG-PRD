@@ -23,8 +23,12 @@ export function salvarEstado(estado) {
 }
 
 export function carregarEstado() {
-  const bruto = localStorage.getItem(STORAGE_KEY);
-  return bruto ? JSON.parse(bruto) : null;
+  try {
+    const estado = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return estado && Array.isArray(estado.blocosAprovados) ? estado : null;
+  } catch {
+    return null; // rascunho corrompido ou armazenamento bloqueado: começa do zero
+  }
 }
 
 export function limparEstado() {

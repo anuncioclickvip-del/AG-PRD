@@ -24,8 +24,9 @@
     <section class="panel card" id="screen-input">
       <h1>Descreva o app que você quer montar</h1>
       <p class="muted">A partir daqui, o Ag PRD gera as caixas de decisão e monta o documento em etapas.</p>
-      <textarea id="ideia-inicial" rows="5" placeholder="Ex.: Quero um app para vender produtos com painel de lojista e comissão..."></textarea>
+      <textarea id="ideia-inicial" rows="5" maxlength="5000" placeholder="Ex.: Quero um app para vender produtos com painel de lojista e comissão..."></textarea>
       <button id="btn-iniciar" class="btn-gold" type="button">Enviar e analisar</button>
+      <p class="aviso hidden" role="status"></p>
     </section>
 
     <section class="panel card hidden" id="screen-wizard">
@@ -35,8 +36,18 @@
 
       <div id="opcoes-container" class="options-grid"></div>
 
-      <label class="field-label" for="sugestao-livre">Suas sugestões ou ajustes (opcional)</label>
-      <textarea id="sugestao-livre" rows="3" placeholder="Escreva aqui algo que não estava nas caixas..."></textarea>
+      <div id="campo-sugestao">
+        <label class="field-label" for="sugestao-livre">Suas sugestões ou ajustes (opcional)</label>
+        <textarea id="sugestao-livre" rows="3" maxlength="2000" placeholder="Escreva aqui algo que não estava nas caixas..."></textarea>
+      </div>
+
+      <div id="acoes-finais" class="final-actions hidden">
+        <button id="btn-copiar" class="btn-gold" type="button">Copiar PRD</button>
+        <button id="btn-baixar" class="btn-outline" type="button">Baixar (.md)</button>
+        <button id="btn-novo" class="btn-outline" type="button">Novo projeto</button>
+      </div>
+
+      <p class="aviso hidden" role="status"></p>
 
       <div class="wizard-nav">
         <button id="btn-voltar" class="btn-outline" type="button">Voltar</button>

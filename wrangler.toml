@@ -1,0 +1,21 @@
+name = "ag-prd-worker"
+main = "worker/index.js"
+compatibility_date = "2026-12-01"
+
+# A chave do Gemini NÃO fica aqui. Cadastre como segredo:
+#   npx wrangler secret put GEMINI_API_KEY
+
+[vars]
+GEMINI_MODEL = "gemini-3.8-flash"
+# Sites que podem chamar o worker, separados por vírgula e sem barra no final.
+# Antes de publicar, acrescente o endereço do Firebase, ex.: https://SEU-PROJETO.web.app
+ALLOWED_ORIGINS = "http://localhost:5000,http://127.0.0.1:5000"
+
+# Limite aproximado: 15 chamadas por minuto para cada IP
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 15
+  period = 60
