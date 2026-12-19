@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ag PRD — Construtor Guiado</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Ag <span>PRD</span></div>
+    <div class="progress-wrap">
+      <span id="step-label">Início</span>
+      <div class="progress-bar"><div id="progress-fill"></div></div>
+    </div>
+    <div class="actions">
+      <button id="btn-theme" class="btn-outline" type="button">Tema</button>
+      <button id="btn-save-exit" class="btn-outline" type="button">Salvar e sair</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Coluna principal: Entrada ou Perguntas -->
+    <section class="panel card" id="screen-input">
+      <h1>Descreva o app que você quer montar</h1>
+      <p class="muted">A partir daqui, o Ag PRD gera as caixas de decisão e monta o documento em etapas.</p>
+      <textarea id="ideia-inicial" rows="5" placeholder="Ex.: Quero um app para vender produtos com painel de lojista e comissão..."></textarea>
+      <button id="btn-iniciar" class="btn-gold" type="button">Enviar e analisar</button>
+    </section>
+
+    <section class="panel card hidden" id="screen-wizard">
+      <div class="approved-banner" id="resumo-anterior"></div>
+      <h2 id="pergunta-titulo"></h2>
+      <p id="pergunta-texto" class="muted"></p>
+
+      <div id="opcoes-container" class="options-grid"></div>
+
+      <label class="field-label" for="sugestao-livre">Suas sugestões ou ajustes (opcional)</label>
+      <textarea id="sugestao-livre" rows="3" placeholder="Escreva aqui algo que não estava nas caixas..."></textarea>
+
+      <div class="wizard-nav">
+        <button id="btn-voltar" class="btn-outline" type="button">Voltar</button>
+        <button id="btn-proximo" class="btn-gold" type="button">Próximo</button>
+      </div>
+    </section>
+
+    <!-- Coluna lateral: PRD vivo + Preview de Telas -->
+    <aside class="sidebar">
+      <div class="tabs">
+        <button class="tab active" data-tab="prd-tab" type="button">PRD ao vivo</button>
+        <button class="tab" data-tab="preview-tab" type="button">Preview das telas</button>
+      </div>
+
+      <div id="prd-tab" class="tab-content card">
+        <div id="prd-live-list" class="muted">Nenhum bloco aprovado ainda.</div>
+      </div>
+
+      <div id="preview-tab" class="tab-content card hidden">
+        <div id="screen-preview-box">
+          <p class="muted">As telas aparecem aqui conforme você aprova cores, tema e módulos.</p>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
