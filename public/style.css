@@ -26,7 +26,8 @@ body { margin: 0; background: var(--bg); color: var(--text); }
   padding: 12px 20px; border-bottom: 1px solid var(--border);
   background: var(--card); position: sticky; top: 0; z-index: 20;
 }
-.brand { font-size: 1.2rem; font-weight: 700; }
+.brand { display: flex; align-items: center; font-size: 1.2rem; font-weight: 700; }
+.brand img { margin-right: 10px; }
 .brand span { color: var(--accent); }
 
 .progress-wrap { flex: 1 1 140px; max-width: 320px; margin: 0 20px; }
@@ -97,6 +98,7 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
 .option-item, .mock-block, .approved-banner { overflow-wrap: anywhere; }
 
 .login { max-width: 420px; margin: 12vh auto 0; text-align: center; width: calc(100% - 32px); }
+.login-logo { display: block; margin: 0 auto 8px; }
 .login .aviso { text-align: left; }
 .spinner {
   width: 32px; height: 32px; margin: 8px auto; border-radius: 50%;
