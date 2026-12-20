@@ -161,12 +161,26 @@ textarea { line-height: 1.5; }
   .actions.hidden { display: none; }
   .actions button { padding: 8px; }
   .card { padding: 20px 18px; }
-  .login { margin-top: 8vh; padding: 28px 20px; }
-  #btn-iniciar, #btn-entrar { width: 100%; }
+  #btn-iniciar { width: 100%; }
   .wizard-nav button { flex: 1; min-width: 0; }
   .final-actions { display: grid; grid-template-columns: 1fr 1fr; }
   .final-actions button { padding: 8px; }
   #btn-copiar { grid-column: 1 / -1; }
+}
+
+/* Card de login e botão do Google */
+#screen-login {
+  display: grid; align-content: center;
+  max-width: 520px; min-height: 260px; padding: 28px 24px;
+}
+#btn-entrar {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  width: 100%; min-height: 58px; margin-top: 20px; padding: 16px 22px;
+  font-size: 18px; font-weight: 600; line-height: 1.25; border-radius: 12px;
+}
+@media (max-width: 768px) {
+  #screen-login { width: calc(100% - 24px); max-width: none; min-height: 320px; margin-top: 8vh; padding: 28px 20px; }
+  #btn-entrar { min-height: 64px; padding: 18px 20px; font-size: 19px; }
 }
 
 /* Impressão / PDF do PRD final */
